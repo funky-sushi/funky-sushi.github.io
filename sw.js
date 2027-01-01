@@ -8,6 +8,6 @@ const fresh=async()=>{const p=load().catch(()=>null),o=map||await saved();return
 const get=async k=>{map??=await saved()||await load().catch(()=>({}));const v=map[k];if(!v)return fetch(B+k);const c=await caches.open(C),u=B+k+'?v='+v,h=await c.match(u);if(h)return h;const r=await fetch(u,{cache:'no-cache'});if(r.status===200)await c.put(u,r.clone()).catch(()=>{});return r};
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||q.headers.has('range'))return;const u=q.url.split(/[?#]/)[0];
  if(q.mode==='navigate'&&(u===B||u===B+'index.html'))return e.respondWith(fresh().then(()=>get('index.html')).catch(()=>fetch(q)));
- if(u.startsWith(B)){const k=u.slice(B.length);if(k==='files.json'||k==='sw.js')return;return e.respondWith(get(k))}
+ if(u.startsWith(B)){const k=u.slice(B.length);if(k==='files.json'||k==='sw.js'||k==='event.json')return;return e.respondWith(get(k))}
  if(/^https:\/\/(cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com)\//.test(q.url))e.respondWith(caches.open(X).then(async c=>{const h=await c.match(q.url);if(h)return h;const r=await fetch(q);if(r.status===200)await c.put(q.url,r.clone()).catch(()=>{});return r}))});
 self.addEventListener('message',e=>{if(e.data==='all'&&!gp)e.waitUntil(gp=(async()=>{map??=await saved()||await load();for(const k in map)await get(k).catch(()=>{})})().finally(()=>gp=null))});
