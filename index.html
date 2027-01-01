@@ -5185,7 +5185,7 @@ S 랭크 이상을 완성하면 그 순간이 하루에 한 장 남아요	Finish
 끝까지 당기면 한 번에 내쫓기	Full pull kicks a guest out in one hit
 12발	12 rounds
 4번 맞히면 내쫓기	Four hits to kick out
-튜브 교체 1.8초	1.8 s tube swap
+뿌리 교체 1.8초	1.8s root swap
 70발	70 rounds
 1초에 13발	13 shots per second
 수저통 교체 2.1초	2.1 s canister swap
@@ -21521,7 +21521,7 @@ function stepFw(dt){const rt=dt*fwM();fwStep(rt);stepCrowd(rt);if(alW)alW.t-=rt}
 asBin('img/weapons.json');
 const WPN={
  sling:{n:'와사비 새총',t:1,c:0,am:1,rl:.62,cn:.16,v:15,dr:.75,d:'꾹 눌러 당기고 떼면 와사비가 날아가요. 끝까지 당기면 한 방에 내쫓고, 약하게 당기면 톡 묻기만 해요',sp:['한 발씩','끝까지 당기면 한 번에 내쫓기']},
- gun:{n:'와사비 건',t:1,c:320000,am:12,rl:1.75,cd:.15,cn:.13,v:24,dr:.55,d:'클릭할 때마다 한 발씩 빠르게 나가요. 네 번 맞은 손님은 온몸이 초록색이 되어 달아나요',sp:['12발','4번 맞히면 내쫓기','튜브 교체 1.8초']},
+ gun:{n:'와사비 건',t:1,c:320000,am:12,rl:1.75,cd:.15,cn:.13,v:24,dr:.55,d:'클릭할 때마다 한 발씩 빠르게 나가요. 네 번 맞은 손님은 온몸이 초록색이 되어 달아나요',sp:['12발','4번 맞히면 내쫓기','뿌리 교체 1.8초']},
  gat:{n:'젓가락 개틀링',t:2,c:1200000,am:70,rl:2.1,cd:.075,cn:.13,v:30,dr:.85,d:'누르고 있으면 총열이 돌면서 젓가락을 쏟아내요. 맞은 손님은 뒤로 밀려나요',sp:['70발','1초에 13발','수저통 교체 2.1초']},
  ray:{n:'Freeze Ray',t:3,c:2600000,am:1,rl:1.9,cn:.12,dr:.8,d:'누르고 있으면 냉기가 이어져 나가요. 얼린 손님을 한 번 더 쏘면 문밖으로 미끄러져요',sp:['탄 없음','3.4초 쏘면 과열','식히는 데 1.9초']},
  baz:{n:'참치 바주카',t:4,c:5200000,am:1,rl:2.5,cn:.15,v:17,dr:.9,d:'냉동 참치를 통째로 쏘아요. 맞은 자리 둘레의 손님이 함께 날아가요',sp:['1발','반경 1.8m','장전 2.5초']},
@@ -21611,11 +21611,11 @@ const WPA={
   const px=.022*pw,py=.112-.018*pw+(w.snap>0?.004*Math.sin(now*90):0)-(q<1?.03*hop:0),g0=r>=0?eE(wR(.42,1,r)):s.am?1:0;P.pouch.position.set(px,py,o.pz);P.lump.position.set(px,py,o.pz);P.lump.visible=g0>.01;const wb=1+.16*Math.sin(now*26)*(pw>.9?.35:0);P.lump.scale.set(g0*(2-wb),g0*wb,g0);
   tp.forEach((a,i)=>wpBand(a,wpQ.set(px+(i?1:-1)*.026,py,o.pz),o.bd[i]))},
  /* 와사비 건: 방아쇠울에 걸고 두 바퀴 돌며 나온다. 장전은 빈 통이 튀어 나가고, 새 통이 돌면서 날아와 탁 꽂힌 뒤 덮개를 당긴다 */
- gun(o,w,q,r,s){const f=w.f,P=o.p,Z=[0,0,0,0,0,0];f.pv.set(0,-.045,-.02);
+ gun(o,w,q,r,s,dt){const f=w.f,P=o.p,Z=[0,0,0,0,0,0];f.pv.set(0,-.045,-.02);
   f.T=wAd([.15,-.17,-.4,0,.06,.02],q<1?kF(q,[[0,[.14,-.36,.1,.2,-.5,-.5]],[.62,[-.015,.035,-.02,0,.05,.05],'o'],[.8,[0,-.012,0,.06,0,-.02]],[1,Z]]):r<0?Z:kF(r,[[0,Z],[.09,[-.02,-.02,.02,-.1,.05,.12]],[.17,[-.08,.05,.03,.4,.42,-.5],'o'],[.42,[-.085,.062,.035,.46,.46,-.58]],[.53,[-.085,.075,.03,.5,.42,-.54]],[.565,[-.085,.012,.055,.24,.4,-.48],'i'],[.66,[-.07,.05,.04,.34,.34,-.4],'b'],[.73,[-.04,.03,.0,.2,.1,.18]],[.8,[-.03,.02,.02,.1,.04,.1]],[1,Z]]));
   f.sp=q<1?-TAU*2*(1-eO(q/.84,2.6)):r>.82?-TAU*(1-eO(wR(.82,.99,r),2.2))*1:0;if(r>=.8&&r<=.82)f.sp=0;
   const k=clamp(w.cd2/.14,0,1),rk=r<0?0:eO(wR(.7,.755,r))*(1-eI(wR(.775,.8,r),2));P.slide.position.z=.05*Math.max(w.cd2<.14?Math.sin(k**.6*Math.PI):0,rk*1.15);P.trig.rotation.x=w.hold?.35:0;
-  const A=P.tube,am=s.am/WPN.gun.am;if(r>=0&&r<.36){const a=wR(.13,.2,r),b=wR(.2,.36,r);A.visible=b<1;A.position.set(-.5*b,.09+.03*eO(a)+.42*b-.75*b*b,-.5*b);A.rotation.set(b*7,0,-a*3.4-b*9);A.scale.set(1,1,1)}
+  const A=P.tube;gnSt(o,r>=.36?1:s.am/WPN.gun.am,r>=.565&&r<.8?16:q>=1&&r<0&&w.cd2<.1?30:0,dt||0);if(r>=0&&r<.36){const a=wR(.13,.2,r),b=wR(.2,.36,r);A.visible=b<1;A.position.set(-.5*b,.09+.03*eO(a)+.42*b-.75*b*b,-.5*b);A.rotation.set(b*7,0,-a*3.4-b*9);A.scale.set(1,1,1)}
   else if(r>=0){const b=wR(.36,.53,r),d=eI(wR(.53,.565,r),2),l=eB(wR(.575,.66,r),2.6),sq=r>.565?Math.sin(wR(.565,.68,r)*Math.PI)*.22*(1-wR(.565,.68,r)):0;A.visible=b>0;A.position.set(-.46*(1-eO(b,2)),.09+.13*(1-d)-.52*(1-eO(b,1.6)),-.16*(1-b));A.rotation.set((1-eO(b,2))*-5,0,(1-eO(b,2.2))*15.7+(1-l)*1.5);A.scale.set(1+sq,1-sq,1+sq*.4)}
   else{const j=w.cd2<.2?Math.sin(w.cd2*60)*.08*(1-w.cd2/.2):0,v=1;A.visible=true;A.position.set(0,.09,0);A.rotation.set(0,0,0);A.scale.set(1+j*.5,v-j*.5,1)}},
  /* 젓가락 개틀링: 무겁게 떠올라 총열이 한 번 휘돌고 멈춘다. 장전은 빈 수저통이 솟구쳐 넘어가고 새 통이 위에서 떨어져 쿵 박힌 뒤, 총열이 한 칸씩 감긴다 */
@@ -22018,6 +22018,10 @@ WSF.quack=[[['w_quack',0]],1.5,1];WSF.duckt=[[['f_duck',0]],1.5,1];WFL.duck=['qu
 let dkyGl=null;const dkyGm=()=>dkyGl??=new T.MeshStandardMaterial({color:'#dff4ff',roughness:.06,metalness:.1,transparent:true,opacity:.17,depthWrite:false});
 /* 용수철: 통째로 늘이면 철사가 납작한 띠가 되므로 감긴 바퀴의 자리만 벌린다. k는 늘어난 배수 */
 function dkySp(o,k){if(Math.abs((o.sk||0)-k)<.002)return;o.sk=k;const S=o.sg;if(!S)return;const p=S.g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,S.c[i]*k+S.d[i]);p.needsUpdate=true;S.g.computeVertexNormals()}
+/* 와사비 건: 뿌리와 잎을 탄 통(tube)에 붙인다. 쏠수록 강판에 갈려 뿌리가 짧아지고 잎이 앞으로 따라온다(gnAm), 강판은 쏠 때마다 돈다(gnSt) */
+WMK.gun=o=>{const P=o.p,h=P.tube.userData.h;for(const n of['root','leaf']){P.tube.add(P[n]);const k=P[n].userData.h;P[n].position.set(k[0]-h[0],k[1]-h[1],k[2]-h[2])}gnAm(o,1)};
+function gnAm(o,a){const P=o.p,r=P.root.userData.h,l=P.leaf.userData.h,k=.2+.8*a;P.root.scale.z=k;P.leaf.position.z=r[2]+(l[2]-r[2])*k-P.tube.userData.h[2]}
+function gnSt(o,a,sp,dt){o.am=o.am===void 0||Math.abs(o.am-a)>.5?a:o.am+(a-o.am)*Math.min(1,dt*14);gnAm(o,o.am);o.ds=Math.max(sp,(o.ds||0)*Math.exp(-dt*7));o.dr=(o.dr||0)+o.ds*dt;o.p.drum.rotation.x=o.dr}
 WMK.duck=(o,vm)=>{o.p.mag.traverse(m=>{if(m.isMesh&&m.material===wpMt()[3])m.material=dkyGm()});o.p.spr.traverse(m=>{if(!m.isMesh)return;const g=m.geometry=m.geometry.clone(),p=g.attributes.position,c=[],d=[],b=-.09,h=.088/7;g.userData.keep=0;for(let i=0;i<p.count;i++){const z=p.getZ(i),f=((Math.atan2(p.getY(i),p.getX(i))/TAU)%1+1)%1,n=Math.round((z-b)/h-f),q=b+(n+f)*h;c.push(q);d.push(z-q)}o.sg={g,c,d}});const P=o.p,G=new T.Group(),z=P.mag.userData.h[2];G.position.z=z;o.g.add(G);o.mg=G;for(const n of['mag','fol','spr','d0']){const h=P[n].userData.h;G.add(P[n]);P[n].position.set(h[0],h[1],h[2]-z)}
  o.dk=[P.d0];for(let i=1;i<6;i++){const d=P.d0.clone();d.traverse(m=>m.raycast=()=>{});d.position.z=DKYT+DKYP*i-z;G.add(d);o.dk.push(d)}if(vm)o.g.scale.setScalar(DKYS)};
 WPA.duck=(o,w,q,r,s,dt)=>{const f=w.f,P=o.p,Z=[0,0,0,0,0,0],G=o.mg,z0=P.mag.userData.h[2],n=r>=.3?6:s.am,us=6-n,t=r>=0?9:w.cd2,sl=eB(wR(.07,.33,t),1.2),of=us?DKYP*(us-1+sl):0;f.pv.set(0,-.05,.02);f.sp=0;f.sr=q<1?-TAU*(1-eO(q/.7,2.3)):0;
