@@ -21665,7 +21665,7 @@ const WEV={sling:[[[.02,'toss'],[.8,'clk',.4]],[[.38,'squish',.5],[.9,'clk']]],
  ray:[[[.02,'up'],[.3,'hum'],[.48,'fold'],[.6,'fold',0,0,1,1.08],[.72,'fold',0,0,1,1.16]],[[.01,'fold',0,2,1,.8],[.05,'steam'],[.69,'fold',.4],[.76,'fold',.4,0,1,1.08],[.83,'fold',.5,0,1,1.16],[.9,'hum',0,0,.6,1.4]]],
  baz:[[[.02,'heave'],[.66,'clunk',2.6,-4]],[[.15,'creak',.4,2],[.25,'swim'],[.5,'slide',0,0,.9],[.655,'clunk',.8,3],[.763,'hatch',3,-6],[.86,'clk']]],
  rail:[[[.01,'flop'],[.24,'spin',0,0,.8,.8],[.46,'servo',.6,2],[.57,'servo',0,0,.9,1.15],[.68,'rat'],[.74,'rat',0,0,1,1.1],[.8,'rat',0,0,1,1.2],[.9,'slam',1.4,-3],[.92,'chrg',0,0,.35,1.7]],[[.04,'vent',.4,2],[.12,'servo',0,0,.7,1.2],[.36,'rat'],[.45,'rat',0,0,.9,1.12],[.54,'rat',0,0,.9,1.24],[.71,'slam',1.2,-3,.8,1.15]]]};
-const WMZ={sling:[0,.112,0],gun:[0,.006,-.285],gat:[0,.034,-.43],ray:[0,0,-.4],baz:[0,0,-.46],rail:[0,0,-.44]},WRC={sling:[.03,.05],gun:[.05,.13],gat:[.018,.012],ray:[0,0],baz:[.13,.2],rail:[.15,.24]};
+const WMZ={sling:[0,.112,0],gun:[0,.004,-.297],gat:[0,.034,-.43],ray:[0,0,-.4],baz:[0,0,-.46],rail:[0,0,-.44]},WRC={sling:[.03,.05],gun:[.05,.13],gat:[.018,.012],ray:[0,0],baz:[.13,.2],rail:[.15,.24]};
 const wpMz=(k=wp.k,a=WMZ[k])=>{wpG.updateMatrixWorld(true);return wp.o.g.localToWorld(V(...a))};
 /* ── 꺼내기, 바꾸기, 넣기 ── */
 const wpOk=()=>playing&&!held&&!nmr&&!plc&&!press&&!burn&&!tuOn()&&!emOn()&&!dayView&&!shView,wpOut=()=>!!wp;
@@ -22000,9 +22000,9 @@ function wpSuHit(q){const s=q.su,e=q.pe,big=q.k==='sling'&&q.pw>=.97,L=s.wgl??=[
    맞은 손님은 고무처럼 납작해졌다가 통통 튀며 문밖으로 나가고(WFP.boing), 오리는 가까운 손님에게 튀어 한 발에 DKYN명까지 맞힌다. 남은 오리는 바닥을 튀다가 DKYL초 뒤에 사라진다.
    스티커는 wpStk가 모형의 둥근 겉면을 따라 휜 판으로 붙인다. 그림은 parts/wpstk.webp(만들기는 test/stickers.js), 자리는 STKR 한 표: 무기마다 [그림 칸, 부위, 앞 z, 뒤 z, 옆 반지름, 위아래 반지름, 가운데 높이, 위로 돌린 각(위아래 반지름이 0이면 평평한 판), 옆(1 오른쪽, -1 왼쪽)].
    확인은 시험 w3a('duck'), w3b('duck'), w3r('duck'), w3t(), stk1() */
-const STKU={dr:[0,0,768,282],dl:[768,0,768,282],wr:[0,282,768,282],wl:[768,282,768,282],b:[0,564,300,300]},
+const STKU={dr:[0,0,768,282],dl:[768,0,768,282],sp:[0,282,800,417]},
  STKR={duck:[['dr','body',-.308,-.124,.0461,.0461,0,.07,1],['dl','body',-.308,-.124,.0461,.0461,0,.07,-1]],
-  gun:[['wr','body',-.166,-.038,.0316,0,.008,0,1],['wl','body',-.166,-.038,.0316,0,.008,0,-1],['b','tube',-.061,-.011,.0384,.0384,.110,-.1,1],['b','tube',-.061,-.011,.0384,.0384,.110,-.1,-1]]};
+  gun:[['sp','body',-.119,.0145,.0378,.0449,.004,.03,1],['sp','body',-.119,.0145,.0378,.0449,.004,.03,-1]]};
 let stkM=null;const stkMt=()=>stkM??=(()=>{const t=new T.Texture(),i=new Image();t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;i.onload=()=>{t.image=i;t.needsUpdate=true;stkM.visible=true};i.src='img/wpstk.webp';return new T.MeshStandardMaterial({map:t,transparent:true,alphaTest:.04,roughness:.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,visible:false})})();
 function wpStk(o,k,vm){for(const[n,pt,z0,z1,rx,ry,cy,of,sd]of STKR[k]||[]){const[u,v,w,h]=STKU[n],L=z1-z0,A=ry?L*h/w/((rx+ry)/2):L*h/w,NA=16,NZ=8,P=[],U=[],I=[],b=o.p[pt].userData.h;for(let i=0;i<=NA;i++)for(let j=0;j<=NZ;j++){const a=(i/NA-.5)*A+of,s=j/NZ;P.push(sd*(ry?Math.cos(a)*rx:rx)-b[0],cy+(ry?Math.sin(a)*ry:a)-b[1],z0+L*s-b[2]);U.push((u+w*(sd>0?1-s:s))/1536,1-(v+h*(1-i/NA))/864);if(i<NA&&j<NZ){const q=i*(NZ+1)+j,r=q+NZ+1;sd>0?I.push(q,r,q+1,q+1,r,r+1):I.push(q,q+1,r,q+1,r+1,r)}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=w3Vm(new T.Mesh(g,stkMt()),vm);m.renderOrder=1;m.receiveShadow=!vm;o.p[pt].add(m)}}
