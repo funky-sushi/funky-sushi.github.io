@@ -558,7 +558,6 @@ body.touch,body.touch *{-webkit-touch-callout:none;-webkit-user-select:none;user
 @media(prefers-reduced-motion:reduce){.j .w,.j .w>*,.j .nw span{animation:none!important}}
 #hud.lolh>:not(#lolv){visibility:hidden}
 @media(max-width:560px) and (min-height:481px){#lols{bottom:max(30%,250px)}}
-#tpg{position:absolute;pointer-events:none;z-index:3}#tpg[hidden]{display:none}
 /* 출장(p7zxn): 대사, 목표, 수첩, 고르기, 초대장 */
 #vy{position:absolute;inset:0;pointer-events:none;font-family:'Do Hyeon',Galmuri11,sans-serif}#vy[hidden],#vy [hidden]{display:none!important}#vyv{position:absolute;inset:0}#vy .br{position:absolute;left:0;right:0;top:0;height:9.5vh;background:#000;transform:translateY(-101%);transition:transform .5s;z-index:1}#vy .br+.br{top:auto;bottom:0;transform:translateY(101%)}#vy.cn .br{transform:none}
 #zq.tk #zqht,#zq.tk #zqc,#zq.tk #zqb,#zq[data-k=trip] #zqtp #zqti{display:none}
@@ -6343,8 +6342,6 @@ FUNKY 마라톤	FUNKY marathon
 밥값	Rice
 경매	Auction
 발사기	Launcher
-토핑 올리기: 타이밍	Placing toppings: timed
-토핑 올리기: 바로	Placing toppings: instant
 가운데에서 화면 누르기	Tap anywhere at the center
 어긋남	Off-center
 출장	Trips
@@ -6632,6 +6629,11 @@ FUNKY 마라톤	FUNKY marathon
 연속 캐치	in a row
 연속 거절	in a row
 연속	in a row
+스시키친 2.0	Sushi Kitchen 2.0
+손질대 밑의 손잡이를 돌리면 상판이 뒤집히고 전용 조리도구 넷이 꽂힌 작업대가 나와요	Turn the crank under the prep counter and the top flips over into a workbench with four special tools
+작업대 {#}초, 다시 쓰기까지 {#}초	Workbench lasts {#}s, ready again after {#}s
+초음파 칼: 한 번에 정확하게 썰고 한 접시 더	Ultrasonic knife: perfect cuts and one extra plate
+윤기 붓: 신선도 100%, 값 1.25배	Glaze brush: 100% freshness, 1.25x price
 </script><script>
 /* 언어 설정: 코드는 한국어로 쓰고, 화면과 캔버스에 나가는 순간 parts/en.txt(한국어⇥영어)로 바꾼다.
    {}는 바뀌는 자리, {#}는 숫자만 오는 자리, {*}는 짧은 문구에서도 아무 말이나 오는 자리, 영어 쪽 {2}{1}은 순서 바꾸기. 옮기지 못한 글자는 window.__miss에 쌓인다. */
@@ -8711,7 +8713,8 @@ function keyGuy(){const tint=pick(['#ffffff','#fff6dc','#fffbe8','#ffeed2']),siz
 /* ── 무리 ── */
 const KEYN=3;let keysP=0,keysT=0;
 /* 차례가 온 손님의 함수. Keys 차례면 무리를 예약해 두고 다음 손님을 보낸다 */
-function nextGuest(){const sx=susNext();if(sx)return sx;const dj=djNext();if(dj)return dj;const pn=pairNext();if(pn)return pn;const bg=bgNext();if(bg)return bg;if(pluQ.length&&R()<.75)return pluQ.shift();if(wmN()>60&&R()<.8||flockOn()&&R()<.7)return pick([sigeon,sigeon,toisig,snail]);let f=pickGuest();if(f===keyGuy){if(!keysP)evAdd('g:keyGuy');keysP=1;for(let i=0;i<9&&f===keyGuy;i++)f=pickGuest();if(f===keyGuy)f=man}if((f===geegy||f===ehhkid)&&!duoSeats())f=man;if(PLUF.includes(f)&&!pluQ.length)pluQ=PLUF.filter(x=>x!==f&&!custs.some(c=>!c.dead&&c.m.gn===x.name));return f}
+function nextGuest(){const f=nextGuest0();return nuiNo(f.name)?man:f}
+function nextGuest0(){const sx=susNext();if(sx)return sx;const dj=djNext();if(dj)return dj;const pn=pairNext();if(pn)return pn;const bg=bgNext();if(bg)return bg;if(pluQ.length&&R()<.75)return pluQ.shift();if(wmN()>60&&R()<.8||flockOn()&&R()<.7)return pick([sigeon,sigeon,toisig,snail]);let f=pickGuest();if(f===keyGuy){if(!keysP)evAdd('g:keyGuy');keysP=1;for(let i=0;i<9&&f===keyGuy;i++)f=pickGuest();if(f===keyGuy)f=man}if((f===geegy||f===ehhkid)&&!duoSeats())f=man;if(PLUF.includes(f)&&!pluQ.length)pluQ=PLUF.filter(x=>x!==f&&!custs.some(c=>!c.dead&&c.m.gn===x.name));return f}
 /* 예약된 무리가 있으면 자리 셋이 날 때까지 새 손님을 90초마다 55초씩 막는다. 참이면 이번 손님은 건너뛴다 */
 function keysDue(){if(!keysP||flockOn()||!playing||closing||partyOn()||S.served<5)return false;loadKeys();keysT||=now;const free=freeSeats(false);if(free.length>=KEYN){keysP=keysT=0;keysIn(free);return true}/* 자리를 비우는 것은 한 번에 40초까지. 자리가 다섯 개가 안 되면 다른 손님을 막지 않는다 */return seatN()>4&&(now-keysT)%240<40}
 function keysIn(free=freeSeats(false)){if(free.length<KEYN)return[];const n=Math.min(free.length,KEYN+(R()<.5)+(R()<.35));
@@ -10960,7 +10963,7 @@ for(const k in GEARS){const g=GEARS[k];if(g.fr){g.n=FRT[g.fr].n;g.mk=()=>frShow(
 const isArm=id=>GEARS[id]?.cat==='arm',inStore=id=>S.store.filter(e=>e.id===id).length+S.mail.filter(r=>r.e.id===id).length,onFloor=id=>S.dev.filter(e=>e.id===id).length;
 const gearCost=id=>{const o=gsOf(id),c=gearList(id);return o?Math.max(1000,Math.round(c*(100-o[0])/1e5)*1000):c},gearList=id=>GEARS[id].cat==='grow'?growCost(id):id==='seat'?Math.round(140000*1.3**(lv('seat')+inStore('seat'))/1000)*1000:GEARS[id].c;
 /* 더 살 수 없으면 이유를 돌려준다. 기계팔은 몇 개든 살 수 있다 */
-function soldOut(id){const g=GEARS[id];if(g.cat==='grow')return lv(id)>=ROOMX?'가장 큰 크기예요':lv(id)>=stCap()?`별 ${stN()+1}개부터`:lv('kit')!==rm.k||lv('hall')!==rm.h?'오늘 밤 공사 예정':'';if(g.wp)return wpHas(g.wp)?'보유 중':inStore(id)?'배달 중':'';if(isArm(id)||id==='mini')return'';if(g.bd)return brdSold(g.bd);if(g.fr)return S.fr===g.fr?'사용 중':inStore(id)?'보유 중':g.t<3&&(GEARS['f_'+S.fr]?.t||0)>g.t?'더 좋은 것 사용 중':'';if(g.kn)return S.knife===g.kn?'사용 중':inStore(id)?'보유 중':knP()>g.kn&&g.kn<3?'더 좋은 칼 보유':'';if(id==='seat')return lv('seat')+inStore('seat')>=6?'모두 놓았어요':'';return inStore(id)||onFloor(id)||id==='mill'&&lv('mill')||id==='freezer'&&lv('freezer')?'보유 중':''}
+function soldOut(id){const g=GEARS[id];if(g.cat==='grow')return lv(id)>=ROOMX?'가장 큰 크기예요':lv(id)>=stCap()?`별 ${stN()+1}개부터`:lv('kit')!==rm.k||lv('hall')!==rm.h?'오늘 밤 공사 예정':'';if(g.wp)return wpHas(g.wp)?'보유 중':inStore(id)?'배달 중':'';if(isArm(id)||id==='mini')return'';if(g.bd)return brdSold(g.bd);if(g.fr)return S.fr===g.fr?'사용 중':inStore(id)?'보유 중':g.t<3&&(GEARS['f_'+S.fr]?.t||0)>g.t?'더 좋은 것 사용 중':'';if(g.kn)return S.knife===g.kn?'사용 중':inStore(id)?'보유 중':knP()>g.kn&&g.kn<3?'더 좋은 칼 보유':'';if(id==='seat')return lv('seat')+inStore('seat')>=6?'모두 놓았어요':'';return inStore(id)||onFloor(id)||id==='mill'&&lv('mill')||id==='freezer'&&lv('freezer')||id==='flip'&&S.flip?'보유 중':''}
 function buyGear(id){if(id==='mini')return buyMini(1)?.[0]??null;const c=gearCost(id);if(soldOut(id)||S.money<c)return null;spend(c,'up');const e={id,l:0},o=gsOf(id);if(o){o[1]--;e.pd=c}if(GEARS[id].cat==='weapon')S.wuq=0;S.mail.push({e});mailT=Math.max(mailT,MAILT);save();hud();return e}
 
 /* ── 설치한 장비 ── */
@@ -11002,7 +11005,7 @@ addEventListener('keydown',e=>{if(!playing)return;if(e.code==='KeyF'){/* 꾹 누
 let plc=null,pend=null;
 const ghM=new T.MeshBasicMaterial({color:'#5dff9b',transparent:true,opacity:.55,depthWrite:false});
 /* 자리가 정해진 장비: [x,y,z,회전,장소 이름] */
-function slotOf(id){const g=GEARS[id];if(g.bd)return[0,CT,-.42,0,'도마 자리'];if(g.fr)return[0,0,ISZ,Math.PI,'주방 가운데 손질대'];if(g.kn)return[KNX,CT,ISZ,0,'주방 가운데 손질대'];if(id==='freezer')return[.5,CT,-.56,0,'앞 조리대'];if(id==='mill')return[MLX,CT,MLZ,0,'앞 조리대 왼쪽'];if(id==='seat'){const s=SEATS[Math.min(SEATS.length-1,seatN())];return[s.x,0,s.z,0,SIDE[s.d]+' 손님 자리']}return null}
+function slotOf(id){const g=GEARS[id];if(g.bd)return[0,CT,-.42,0,'도마 자리'];if(g.fr)return[0,0,ISZ,Math.PI,'주방 가운데 손질대'];if(g.kn)return[KNX,CT,ISZ,0,'주방 가운데 손질대'];if(id==='freezer')return[.5,CT,-.56,0,'앞 조리대'];if(id==='flip')return[.5,.925,ISZ-.33,0,'주방 가운데 손질대'];if(id==='mill')return[MLX,CT,MLZ,0,'앞 조리대 왼쪽'];if(id==='seat'){const s=SEATS[Math.min(SEATS.length-1,seatN())];return[s.x,0,s.z,0,SIDE[s.d]+' 손님 자리']}return null}
 function startPlace(e){if(!S.store.includes(e))return false;if(slotOf(e.id)){stopPlace();return autoPut(e)}if(held){warn('손에 든 것을 먼저 내려놓으세요');return false}stopPlace();setHover(null);const g=GEARS[e.id].mk(e.v);g.traverse(o=>{if(o.isMesh){o.material=ghM;o.castShadow=o.receiveShadow=false}});scene.add(g);g.rotation.order='YXZ';plc={e,g,ok:false,why:'',at:null};sfx.pick();return true}
 function stopPlace(){if(!plc)return;plc.g.removeFromParent();plc=null}
 /* 장비를 놓으면 안 되는 조리대 구역 [x0,x1,z0,z1] */
@@ -11407,7 +11410,7 @@ function stepPull(dt){if(miniRing?.parent){miniRing.rotation.y-=dt*.35;for(const
 function flash(){flashT=.3;sfx.pick()}
 function grab(e){if(belt.includes(e))belt.splice(belt.indexOf(e),1);if(e.slot){e.slot.sushi=null;e.slot=null}e.mill=0;bodyOff(e);e.v-=5;held=e;if(e.wild){e.wild=false;gdOf(e.fish).splice(S.out.filter(x=>x===e.fish).length,0,e.gr|0);S.out.push(e.fish);save()}scene.attach(e.root);flash();hover=null;outline(null);outline(e)}
 const acc=(d,w)=>Math.round(d<=w*.5?100:Math.max(10,100-(d-w*.5)/w*35));
-const slide=()=>{if(tpg)return tpg.o;const t=held.kind==='topping';return Math.sin(now*(t?3.1:2.4))*(t?.075:.07)};
+const slide=()=>{const t=held.kind==='topping';return Math.sin(now*(t?3.1:2.4))*(t?.075:.07)};
 /* 휴대폰: 놓은 것을 곧바로 다시 집지 않게 한다(두 번 눌린 손가락). 손에 든 것과 가게에 놓인 것이 어긋나면 stepHeld가 바로잡는다 */
 let rgT=-9,rgE=null;
 function down(right){const h=held;if(!h&&isTc()&&now-rgT<.3&&hover&&(hover===rgE||hover.sushi===rgE||rgE?.on===hover))return;down0(right);if(h&&!held){rgT=now;rgE=h}}
@@ -11472,7 +11475,7 @@ function guide(){stepAlt();const h=held,b=boards.map(b=>b.sushi).filter(s=>s?.ki
  if(tuOn())t='';if(closing){t='영업을 마치는 중이에요. 손님들이 돌아가요';i=-1}
  const k=i+t+a;if(k===hintS)return;hintS=k;$('hint').textContent=altTx(t);$('steps').hidden=S.day>1||tuOn();actS=a;$('act').textContent=a;$('x').className=hover?'on':'';[...$('steps').children].forEach((l,j)=>l.className=j===i?'on':j<i?'ok':'')}
 function hud(){incMon();const eb=canEnd();$('bend').textContent=closing?'영업 종료 중':eb?'영업 종료 (E)':`영업 종료 ${S.D.n}/${endNeed()}`;$('bend').className=eb?'ok':'';$('ckt').textContent=clkAp();$('ckd').textContent='DAY '+S.day;$('ckw').textContent=wxNow().n;$('st').textContent=`★${S.rate.toFixed(1)}, 벨트 ${stockN}접시`+(S.combo>1?`, ${S.combo}연속`:'')}
-function applyUps(){refreshGear();refreshStaff();refreshStock();refreshMill();refreshBoards();placeFrz();placeSea();placeCash();stools.forEach((s,i)=>s.visible=i<seatN());hud()}
+function applyUps(){refreshGear();refreshStaff();refreshStock();refreshMill();refreshBoards();placeFrz();placeIv();placeSea();placeCash();stools.forEach((s,i)=>s.visible=i<seatN());hud()}
 $('close').onclick=closeShop;$('bshop').onclick=openShop;$('bmute').onclick=()=>{mute=!mute;$('bmute').textContent=mute?'소리 꺼짐':'소리 켜짐'};
 
 /* ───────── 입력 ───────── */
@@ -12101,11 +12104,13 @@ function evDay(){if(S.ev?.d!==S.day)S.ev={d:S.day};return S.ev}
 const evN=k=>evDay()[k]||0,evOK=(k,max)=>evN(k)<max,evAdd=k=>{evDay()[k]=evN(k)+1};
 /* 날이 바뀌면 배수를 조금 움직이고, HOTD 확률로 오늘의 손님을 뽑는다 */
 function rollOdds(){if(S.gwDay===S.day)return;S.gwDay=S.day;const w=S.gw??={};S.gw0={...w};for(const k in GW)w[k]=+clamp((w[k]||1)**.85*Math.exp((R()-.5)*.6),.45,2.2).toFixed(3);w.rare=+clamp((w.rare||1)**.85*Math.exp((R()-.5)*.6),.5,2).toFixed(3);w.rich=+clamp((w.rich||1)**.85*Math.exp((R()-.5)*.6),.5,2).toFixed(3);
- const last=S.hotG;S.hotG=S.day>1&&R()<HOTD?pick(Object.keys(DEX).filter(k=>GW[k]&&k!=='ninja'&&k!==last)):null;save()}
+ const last=S.hotG;S.hotG=S.day>1&&R()<HOTD?pick(Object.keys(DEX).filter(k=>GW[k]&&k!=='ninja'&&k!==last&&!nuiNo(k))):null;save()}
 const isHot=k=>!!k&&S.hotG===k;
 const recent=[];
 /* 지금 이 손님이 뽑힐 비중 */
-function gwNow(k){if(!asOK&&LATEG.has(k))return 0;if(DEX[k]&&S.served<5)return 0;const mx=GMAX[k]||(DEX[k]?1:0);if(mx&&!evOK('g:'+k,isHot(k)?HOTN:mx))return 0;const n=custs.reduce((n,c)=>n+(!c.dead&&c.m.gn===k),0);if(DEX[k]&&n>=(isHot(k)?3:1))return 0;return GW[k]*stG0(k)*(S.gw?.[k]||1)*(recent.includes(k)?.15:1)*decW(k)*slotW(k)*wxG(k)}
+/* 민폐 손님: 무기고가 열리기(S.wpu) 전에는 막을 무기가 없으므로 오지 않는다(사용자의 부탁). 무기고를 여는 이야기(p7zxb)의 시죤 패거리는 예외이다 */
+const NUI=new Set('sigeon buffsigeon toisig snail sigpex beardpickle fingerman gull signzom bucketzom zumbu ninja baller ballergirl creeper longneck'.split(' ')),nuiNo=k=>!S.wpu&&NUI.has(k);
+function gwNow(k){if(nuiNo(k))return 0;if(!asOK&&LATEG.has(k))return 0;if(DEX[k]&&S.served<5)return 0;const mx=GMAX[k]||(DEX[k]?1:0);if(mx&&!evOK('g:'+k,isHot(k)?HOTN:mx))return 0;const n=custs.reduce((n,c)=>n+(!c.dead&&c.m.gn===k),0);if(DEX[k]&&n>=(isHot(k)?3:1))return 0;return GW[k]*stG0(k)*(S.gw?.[k]||1)*(recent.includes(k)?.15:1)*decW(k)*slotW(k)*wxG(k)}
 function oddsNow(f=gwNow,plain){const W={};let t=0;for(const k in GW){W[k]=f(k);if(plain||!isHot(k))t+=W[k]}if(!plain&&S.hotG&&W[S.hotG]>0){W[S.hotG]=t*HOTP/(1-HOTP);t+=W[S.hotG]}for(const k in W)W[k]/=t;return W}
 const GFN={};function pickGuest(){rollOdds();if(!GFN.man)for(const f of GUESTS)GFN[f.name]=f;const W=oddsNow();let w=R(),k='man';for(const i in W)if((w-=W[i])<0){k=i;break}return GFN[k]||man}
 /* 자리에 들어오는 손님을 센다 */
@@ -16079,7 +16084,7 @@ function stepBrd(dt){const b=brdAim();brdT=b?brdT+dt:0;if(brdT>.3){brdT=0;brdTak
 
 /* ───────── 저절로 놓이는 장비 ─────────
    자리가 정해진 장비(slotOf)는 상자를 뜯으면 바로 그 자리에 놓인다 */
-function autoPut(e){const g=GEARS[e.id],i=S.store.indexOf(e);if(i>=0)S.store.splice(i,1);let p,x=slotOf(e.id);if(g.bd){const b=brdPut(g.bd);p=V(b.x,CT,b.z)}else{p=V(x[0],x[1],x[2]);if(g.fr){S.store.push({id:'f_'+S.fr,l:0});S.fr=g.fr;buildFridge();p.y=.6}else if(g.kn){if(S.knife)S.store.push({id:'knife'+S.knife,l:0});S.knife=g.kn}else if(e.id==='mill')S.up.mill=Math.max(1,lv('mill'));else if(e.id==='seat')S.up.seat=lv('seat')+1;else if(e.id==='freezer')S.up.freezer=1}
+function autoPut(e){const g=GEARS[e.id],i=S.store.indexOf(e);if(i>=0)S.store.splice(i,1);let p,x=slotOf(e.id);if(g.bd){const b=brdPut(g.bd);p=V(b.x,CT,b.z)}else{p=V(x[0],x[1],x[2]);if(g.fr){S.store.push({id:'f_'+S.fr,l:0});S.fr=g.fr;buildFridge();p.y=.6}else if(g.kn){if(S.knife)S.store.push({id:'knife'+S.knife,l:0});S.knife=g.kn}else if(e.id==='mill')S.up.mill=Math.max(1,lv('mill'));else if(e.id==='seat')S.up.seat=lv('seat')+1;else if(e.id==='freezer')S.up.freezer=1;else if(e.id==='flip')S.flip=1}
  save();applyUps();refreshGear();const q=p.clone().setY(p.y+.2);burst(q,46,[...GOLD,'#5dff9b'],1.2,.018);wave(p.clone().setY(p.y+.04),'#5dff9b',0,5);sfx.put();sfx.tier(2);say(2,[gearN(e)+' 설치 완료'],q.setY(q.y+.35));return true}
 /* ───────── 냉동기 ─────────
    상점에서 사는 도구(S.up.freezer). 들고 꾹 누르면 냉동빔이 나가고, 맞은 초밥은 s.ice초 동안 언다. 언 동안에는 나이를 먹지 않고(stepFresh), 값이 ICEX배이며, 먹은 손님은 이가 시리다(iceBite).
@@ -21759,7 +21764,7 @@ LOLS.maw={nt:1,go(A){if(S.noScare)return false;let c=pick(xaPrey());if(!c){const
 function mawNt(dt){for(let i=xaW.length;i--;){const q=xaW[i];q.t-=dt;q.a=lerp(q.a,q.t>3?1:clamp(q.t/3,0,1),Math.min(1,dt*6));if(q.c.dead||q.t<=0){try{q.k.off()}catch{}xaW.splice(i,1)}else{q.k.set(q.a);if(R()<dt*3)bit(q.c.root.localToWorld(V((R()-.5)*.5,.6+R()*.8,(R()-.5)*.4)),0,-.2,0,.5,.012,'#bdeeff',6)}}
  if(!nt||closing||lol||S.noScare||LOLX.includes('maw'))return;if(nt.mwA===undefined)nt.mwA=(S.ntN||1)>1&&R()<.6?60+R()*70:1e9;if(nt.t>nt.mwA&&nt.t<NTT-60){if(mq||sc7||nqz||drv||nlz||gpz||nt.e7||nt.mon||nt.gz>0||nt.dark||robAlarm()){nt.mwA=nt.t+6;return}nt.mwA=lolGo('maw')?1e9:nt.t+12}}
 /* ───────── 뒤집히는 조리대 ─────────
-   사용자의 부탁(주방의 비밀장치): 손질대 앞 모서리 밑에 접힌 놋쇠 손잡이(ivE)를 돌리면 상판이 유압 기둥에 실려 솟아 뒤집히고, 전용 조리도구가 꽂힌 강철 작업대가 나온다.
+   사용자의 부탁(주방의 비밀장치, 상점의 '스시키친 2.0'을 사야 생김): 손질대 앞 모서리 밑에 접힌 놋쇠 손잡이(ivE)를 돌리면 상판이 유압 기둥에 실려 솟아 뒤집히고, 전용 조리도구가 꽂힌 강철 작업대가 나온다.
    ivS={ph: idle 평소 | open 뒤집는 중 | on 작업대 | shut 돌아가는 중 | cool 식는 중, t}. 작업대는 IVT초 동안 나와 있다. 끝나면 IVC초 동안 식는다.
    상판 메쉬 둘(ivTop)은 늘 회전틀 ivR 안에 있다. 진짜 도마(boards)는 제자리에 두고 도는 동안만 사본을 보인다. 손질대 위에 있던 물건은 떠올랐다가 내려앉는다(ivLift). 정리는 tidy가 부르는 ivReset. 확인은 시험 iv0()(모습), iv1()(규칙) */
 const IVT=40,IVC=100,IVD=1.7,IVY=.925,ivR=new T.Group(),ivA=new T.Group(),ivB=new T.Group(),ivBd=()=>boards.find(b=>b.fish),ivOn=()=>ivS.ph==='on';
@@ -21776,6 +21781,16 @@ const ivP=(()=>{const pn=new T.MeshStandardMaterial({color:'#6d7885',roughness:.
  const h=new T.Group(),cr=new T.Group();const pt=c(.032,.012,dk,0,0,0,h);pt.rotation.x=Math.PI/2;c(.012,.03,br,0,0,-.014,cr).rotation.x=Math.PI/2;B(.075,.014,.01,br,.03,0,-.028,cr);c(.011,.05,new T.MeshStandardMaterial({color:'#8c2a1c',roughness:.4}),.062,0,-.052,cr).rotation.x=Math.PI/2;h.add(cr);const lp=c(.008,.006,new T.MeshBasicMaterial({color:'#4affc0',toneMapped:false}),-.05,0,-.004,h);lp.rotation.x=Math.PI/2;
  const hb=new T.Mesh(new T.BoxGeometry(.2,.1,.1),new T.MeshBasicMaterial());hb.position.set(.01,0,-.03);hb.visible=false;hb.userData.proxy=true;h.add(hb);return{pl,h,cr,lp,led}})();
 ivP.h.position.set(.5,.925,ISZ-.328);const ivE=ent('flip','놋쇠 손잡이',ivP.h);
+/* 상점에서 '스시키친 2.0'을 사야 손잡이가 생긴다(사용자의 부탁: 기본 설비가 아님). S.flip */
+function placeIv(){if(!ivS.rd)return;const on=!!S.flip;if(!on&&ivS.ph!=='idle')ivReset();ivP.h.visible=on;on?ents.add(ivE):ents.delete(ivE)}
+ivS.rd=1;placeIv();
+GEARS.flip={cat:'tool',t:4,n:'스시키친 2.0',c:1250000,d:'손질대 밑의 손잡이를 돌리면 상판이 뒤집히고 전용 조리도구 넷이 꽂힌 작업대가 나와요',get sp(){return[`작업대 ${IVT}초, 다시 쓰기까지 ${IVC}초`,'초음파 칼: 한 번에 정확하게 썰고 한 접시 더','윤기 붓: 신선도 100%, 값 1.25배']},mk:ivShM};GSC.flip=1.15;
+/* 상점에 서 있는 작은 모형: 상판이 천천히 뒤집힌다 */
+function ivShM(){const g=new T.Group(),m=ivM,t=new T.Group(),B=(w,h,d,q,x,y,z,o=g)=>{const e=ivMs(ivBx(w,h,d),q,x,y,z);o.add(e);return e},wd=new T.MeshStandardMaterial({color:'#d9a05b',roughness:.6}),tl=new T.MeshStandardMaterial({color:'#2f9c8f',roughness:.5}),hz=new T.MeshStandardMaterial({roughness:.6,map:pixTex(128,16,q=>{q.fillStyle='#17181c';q.fillRect(0,0,128,16);q.fillStyle='#f0b51e';for(let i=-1;i<9;i++){q.beginPath();q.moveTo(i*16,16);q.lineTo(i*16+8,16);q.lineTo(i*16+16,0);q.lineTo(i*16+8,0);q.fill()}})});
+ B(.78,.26,.4,tl,0,.13,0);B(.8,.03,.42,m.k2,0,.275,0);B(.8,.02,.42,m.gd,0,.012,0);for(const x of[-.3,.3]){g.add(ivMs(ivCy(.03,.03,.14,12),m.gr,x,.35,0),ivMs(ivCy(.018,.018,.26,12),m.st,x,.42,0))}
+ t.position.y=.56;B(.8,.034,.42,wd,0,.012,0,t);B(.8,.02,.42,m.st,0,-.014,0,t);B(.8,.005,.03,hz,0,-.026,.19,t);B(.74,.005,.008,m.mint,0,-.026,.165,t);const u=new T.Group();u.rotation.x=Math.PI;u.position.y=-.026;t.add(u);B(.4,.05,.09,m.gr,.14,.025,.13,u);
+ const put=(e,x,y,s,r=0)=>{const c=e.clone(true);c.traverse(o=>{o.visible=true;o.raycast=()=>{}});c.position.set(x,y,.13);c.rotation.set(0,0,r);c.scale.multiplyScalar(s);u.add(c)};put(ivTo.model||ivTo.root,.24,.03,.62);put(ivBr.model||ivBr.root,.02,.03,.8);put(ivK.model||ivK.root,.13,.13,.75,-Math.PI/2);B(.2,.03,.12,wd,-.24,.015,0,u);B(.13,.03,.05,new T.MeshStandardMaterial({color:'#ff8158',roughness:.5}),-.24,.045,0,u);
+ g.add(t);g.children[0].onBeforeRender=()=>{const c=now*.28%1,k=ivSm(clamp(c/.14,0,1))-ivSm(clamp((c-.56)/.14,0,1)),l=Math.sin(Math.min(1,Math.max(0,c<.5?c/.14:(c-.56)/.14))*Math.PI);t.rotation.x=Math.PI*k;t.position.y=.56+.1*l};return g}
 /* ── 작업대 전용 조리도구 넷(사용자의 부탁) ── 작업대가 나와 있는 동안에만 있다.
    ivK 초음파 칼(한 번에 끝까지 정확하게 썰고 한 접시 더), ivTo 플라스마 토치(금빛 자리에서 저절로 멈춤), ivBr 윤기 붓(신선도를 되돌리고 값 IVGZ배, 초밥의 s.gz), 냉동 총은 frzE에 모습만 덧씌운다(ivFz) */
 const IVGZ=1.25,ivM=(()=>{const S=(c,r,m,e,i=1)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e||'#000000',emissiveIntensity:e?i:0}),gl=(c,o)=>new T.MeshPhysicalMaterial({color:c,roughness:.05,transparent:true,opacity:o,clearcoat:1,depthWrite:false});
@@ -25508,7 +25523,7 @@ function stepTch(){const on=isTc()&&playing&&!dayView&&!shView;if(!on)return;if(
 {const b=document.createElement('button');b.id='bpz';b.type='button';b.textContent='멈추기, 설정';$('bmute').after(b);b.onclick=()=>pause()}
 /* 설정의 두 줄 */
 {const h=$('opt').querySelector('.opb'),l=document.createElement('label');l.className='tco';l.innerHTML='<span>단추 크기</span><input id="op_bs" type="range" min="0.8" max="1.3" step="0.05"><output id="oq_bs"></output>';h.before(l);const b=document.createElement('button');b.id='op_lh';b.className='tco';h.append(b);b.onclick=()=>optSet('lh',optV('lh')?0:1);const d=document.createElement('button');d.id='op_tl';d.className='tco';h.append(d);d.onclick=()=>optSet('tl',optV('tl')?0:1);OPR.push(['bs',v=>Math.round(v*100)+'%']);$('op_bs').oninput=e=>optSet('bs',+e.target.value)}
-function tcOpt(){document.body.style.setProperty('--tb',optV('bs'));document.body.classList.toggle('lh',!!optV('lh'));if($('op_tt'))tpOpt();if($('op_tl')){$('op_tl').textContent='화면 돌리기: '+(optV('tl')?'민 쪽으로 보기':'화면을 잡고 끌기');$('op_tl').setAttribute('aria-pressed',String(!!optV('tl')))}const b=$('op_lh');if(b){b.textContent='왼손 배치: '+(optV('lh')?'켜짐':'꺼짐');b.setAttribute('aria-pressed',String(!!optV('lh')))}}
+function tcOpt(){document.body.style.setProperty('--tb',optV('bs'));document.body.classList.toggle('lh',!!optV('lh'));if($('op_tl')){$('op_tl').textContent='화면 돌리기: '+(optV('tl')?'민 쪽으로 보기':'화면을 잡고 끌기');$('op_tl').setAttribute('aria-pressed',String(!!optV('tl')))}const b=$('op_lh');if(b){b.textContent='왼손 배치: '+(optV('lh')?'켜짐':'꺼짐');b.setAttribute('aria-pressed',String(!!optV('lh')))}}
 optGo();
 /* ───────── 휴대폰 첫 안내 ─────────
    휴대폰에서 처음 '장사 시작'을 누르면 한 번만 나오는 화면 #phn(기기에 funky-phone으로 기억). 사용자가 정한 글과 컷신이다:
@@ -25867,32 +25882,18 @@ function maFin(A,dt){const t=A.t,L=A.L,w=A.win;A.lap=Math.min(MAL,lerp(maLap(MAT
  const d=A.bk?t-A.bk:0;A.cam=[V(X0+3.1+.3*d,2.3,L.f+1.25-.1*d),V(X0+lerp(-.7,Math.min(1.7,Math.max(0,w.r.position.x-X0)),wS(0,.8,d)),MTY+1.2,L.f),A.bk?50-4*wS(0,1.2,d):54];A.at.copy(w.r.position).y=1.4;if(A.bk&&lolAt(1,A.bk+.5)){lolSub('1,000바퀴. 2시간 00분 00초의 벽을 넘었습니다',A.J[0].m.name);auTk(14,190)}if(A.bk&&d>2.9){A.cam=null;hudHide(false);lolSub('');for(const q of A.R){q.rb.visible=false;q.hy=0;q.m.g.rotation.x=0}const p=V(X0+2.3,MTY,L.f+.35);w.busy=1;w.hold=1;w.sp=1.5;lolTo(w,p);w.look=0;lolPh('rest')}else if(t>6){A.bk??=t}}
 /* 쓰러진 선수들 */
 function maRest(A,w,dt){const t=A.t,m=w.m;w.r.rotation.x=0;if(w===A.win){if(!w.path.length){m.arms?.forEach((a,i)=>a.rotation.set(-2.6+.1*Math.sin(now*3),0,i?-.3:.3))}else w.hold=0;return}const k=wS(w.i*.12,.7+w.i*.12,t);if(w.i%2){m.g.rotation.x=-1.5*k;m.g.position.y=w.b0+.17*k;m.arms?.forEach((a,i)=>a.rotation.set(-2.9*k,0,(i?-1:1)*.5*k));m.legs?.forEach((l,i)=>l.rotation.set(0,0,(i?1:-1)*.16*k))}else{m.g.rotation.x=.75*k;m.g.position.y=w.b0;m.arms?.forEach(a=>a.rotation.x=-.5*k);m.legs?.forEach(l=>l.rotation.x=-.75*k);m.g.position.y=w.b0-.04*k+Math.sin(now*6+w.i)*.012}}
-/* ───────── 휴대폰: 타이밍 맞춰 토핑 올리기 ─────────
-   사용자의 부탁: 밥을 손가락으로 누르면 가려서 토핑이 안 보인다. 그래서 두 번에 나눈다. 첫 번째 누름은 자리 잡기: 밥이 떠오르고(tpY) 손가락이 닿지 않는 위쪽에 긴 게이지 #tpg가 뜬다.
-   두 번째 누름은 화면 아무 데나(큰 단추도 됨): 바늘이 가운데를 지날 때 누르면 정확히 올라간다. 가운데를 지날 때마다 작은 소리와 진동이 난다. 와사비와 김도 같다.
-   설정의 '토핑 올리기'(S.opt.tt)에서 예전처럼 한 번에 올리게 바꿀 수 있다. PC는 그대로이다. 빠르기는 TPV, 확인은 시험 tp5()(규칙), tp6()(모습) */
-const TPV=2.55,tpCv=gqMkC('tpg',640);tpCv.height=250;let tpg=null,tpEnd=null;
-const tpY=()=>tpg?.e?rkE(tpg.l)*.13:0,tpBase=e=>CT+.043+e.half[1];
-function tpOff(){if(!tpg)return;const e=tpg.e;if(ents.has(e)&&e.slot)e.root.position.y=tpBase(e);tpg=null}
-/* 누를 때마다 down이 먼저 묻는다. 참이면 이 누름은 여기서 끝 */
-function tpDown(right){if(tpg){if(tpg.pl)return false;if(right){tpOff();sfx.put();return true}if(tpg.t<.22)return true;tpPut();return true}const h=held,e=hover;if(right||!isTc()||!optV('tt')||!h||!addable(h)||!slotSushi(e)||e.run||e.stage>3)return false;
- if(!e.fd&&e.stage>0&&e.stage<3&&(h.kind==='nori'&&e.nori))return false;tpg={e,h,t:0,a:-Math.PI/2,o:-.075,l:0,s:-1};tone(330,.07,'triangle',.05,520);buzz(9);return true}
-function tpPut(){const g=tpg,e=g.e;e.root.position.y=tpBase(e);g.pl=1;hover=e;const q=acc(Math.abs(g.o)/.075,.3+bK(e).w);tpEnd={o:g.o,q,t:0};buzz(q>=100?[14,30,22]:10);try{down(false)}finally{tpg=null}}
-function stepTp(dt){const g=tpg;if(g){if(!playing||held!==g.h||!ents.has(g.e)||!g.e.slot||press||burn)tpOff();else if(g.t>7)tpOff();else{g.t+=dt;g.l=Math.min(1,g.l+dt*5);g.a+=dt*TPV*(1-.35*Math.exp(-((g.o/.02)**2)));const o=Math.sin(g.a)*.075;if(Math.sign(o)!==Math.sign(g.o)&&g.t>.1){tone(880,.035,'sine',.045,990);buzz(5)}g.o=o;g.e.root.position.y=tpBase(g.e)+tpY()}}
- if(tpEnd&&(tpEnd.t+=dt)>.75)tpEnd=null;const on=!!(tpg||tpEnd)&&playing;tpCv.hidden=!on;if(on)tpDraw()}
-function tpDraw(){const e=tpg?.e,g=tpCv.getContext('2d'),W=640,Y=128,X=o=>W/2+o/.075*236,d=tpEnd&&!tpg?tpEnd:null,o=d?d.o:tpg.o,w=e?(.3+bK(e).w)*.5:tpCv.w||.15;if(e)tpCv.w=w;
- const s=Math.min(430,innerWidth*.9,innerHeight*.9);tpCv.style.width=s+'px';tpCv.style.left=(innerWidth-s)/2+'px';if(e){cam.updateMatrixWorld();const at=u=>{gqV.copy(e.root.position);gqV.y+=u;return(-gqV.project(cam).y*.5+.5)*innerHeight},h=s*.39,lo=innerHeight<520?8:88,a=at(.15)-h-4,b=at(-.07)+2;/* 밥 위에 자리가 없으면 밥 아래에 둔다 */tpCv.style.top=clamp(a>=lo?a:b,lo,innerHeight*.6)+'px'}
- g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,250);g.globalAlpha=d?clamp((.75-d.t)*3,0,1):Math.min(1,tpg.t*7);g.lineCap='round';
- const bar=(a,b,l,c,y=Y)=>{g.lineWidth=l;g.strokeStyle=c;g.beginPath();g.moveTo(a,y);g.lineTo(b,y);g.stroke()},R0=X(-.075),R1=X(.075);
- g.save();g.shadowColor='#2b1a2e88';g.shadowBlur=14;g.shadowOffsetY=5;bar(R0,R1,50,GQK);g.restore();const G=g.createLinearGradient(R0-20,0,R1+20,0);for(const[k,c]of[[0,GQS[0]],[.5-w*1.05,GQS[1]],[.5-w*.72,GQS[2]],[.5+w*.72,GQS[2]],[.5+w*1.05,GQS[1]],[1,GQS[0]]])G.addColorStop(clamp(k,0,1),c);
- bar(R0,R1,39,d&&d.q>=100?GQY:G);g.globalAlpha*=.22;bar(R0,R1,7,GQK,Y+13);bar(R0,R1,7,'#ffffff',Y-11);g.globalAlpha=d?clamp((.75-d.t)*3,0,1):Math.min(1,tpg.t*7);
- /* 가운데의 완벽함 */const cw=w*.5*236*2*.5,nr=clamp(1-Math.abs(X(o)-W/2)/90,0,1),ex=nr*nr*9;g.fillStyle=GQK;g.beginPath();g.roundRect(W/2-cw-6,Y-29-ex,cw*2+12,58+ex*2,12);g.fill();const H=g.createLinearGradient(0,Y-26,0,Y+26);H.addColorStop(0,'#b6ffdc');H.addColorStop(.5,Math.abs(X(o)-W/2)<cw?'#ffffff':GQS[3]);H.addColorStop(1,'#19b57c');g.save();g.shadowColor=GQS[3];g.shadowBlur=8+nr*24;g.fillStyle=H;g.beginPath();g.roundRect(W/2-cw,Y-23-ex,cw*2,46+ex*2,8);g.fill();g.restore();
- /* 밥과 토핑의 단면: 어긋난 만큼 그대로 보인다 */const x=X(o);g.save();g.shadowColor='#ffffff';g.shadowBlur=16;g.fillStyle=GQK;g.beginPath();g.roundRect(x-10,Y-38,20,76,10);g.fill();g.shadowBlur=0;g.fillStyle='#ffffff';g.beginPath();g.roundRect(x-5,Y-33,10,66,5);g.fill();g.restore();
- g.font='700 30px Galmuri11,"Malgun Gothic",sans-serif';g.textAlign='center';g.textBaseline='middle';const q=d?d.q>=100?'완벽함':d.q>=75?'훌륭함':d.q>=45?'좋음':'어긋남':'가운데에서 화면 누르기';g.shadowColor='#1a0e1c';g.shadowBlur=9;g.fillStyle=d?d.q>=100?'#7dffc8':GQY:GQW;for(let i=0;i<3;i++)g.fillText(q,W/2,42-(d?d.t*16:0));g.shadowBlur=0;g.globalAlpha=1}
-/* 자리를 잡은 뒤에는 어디를 눌러도 올린다. 메뉴 단추는 제 일을 한다 */
-addEventListener('pointerdown',e=>{if(!tpg||!playing||e.target.closest?.('button:not(#bact),.dv,input'))return;/* 조이스틱을 누르면 자리 잡기를 그만두고 걷는다 */const r=jyE.getBoundingClientRect();if(r.width&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2){tpOff();return}e.preventDefault();e.stopImmediatePropagation();tpDown(false)},true);
-{const h=$('opt').querySelector('.opb'),b=document.createElement('button');b.id='op_tt';b.className='tco';h.append(b);b.onclick=()=>optSet('tt',optV('tt')?0:1)}
-function tpOpt(){const b=$('op_tt');b.textContent='토핑 올리기: '+(optV('tt')?'타이밍':'바로');b.setAttribute('aria-pressed',String(!!optV('tt')))}
+/* ───────── 휴대폰: 토핑, 와사비, 김 올리기 ─────────
+   사용자의 부탁: 게이지를 따로 띄우던 방식을 없애고 PC와 똑같은 난이도로. 첫 번째 누름은 밥을 고르는 것이고, 그러면 손에 든 것이 PC에서 바라볼 때처럼 밥 위에서 좌우로 움직인다(slide, 빠르기와 점수도 같다).
+   두 번째 누름에 그 자리에 올라간다(손가락에 가리지 않게 화면 아무 데나). 오른쪽 단추, 조이스틱, 7초가 지나면 그만둔다. 확인은 시험 tp5()(규칙), tp6()(모습) */
+let tpg=null;
+function tpOff(){tpg=null}
+/* 누를 때마다 down이 먼저 묻는다. 참이면 이 누름은 여기서 끝. 올릴 수 없는 밥이면 그냥 지나가서 down0이 까닭을 알려 준다 */
+function tpDown(right){if(tpg){if(tpg.pl)return false;if(right){tpOff();sfx.put();return true}if(tpg.t<.22)return true;tpPut();return true}const h=held,e=hover;if(right||!isTc()||!h||!addable(h)||!slotSushi(e)||e.run||e.stage>3||!e.fd&&e.stage===3||e.stage===0)return false;
+ if(!e.fd&&(h.kind==='nori'&&e.nori||h.kind==='topping'&&!!TOP[h.top].gun!==!!e.nori))return false;tpg={e,h,t:0};tone(330,.07,'triangle',.05,520);buzz(9);return true}
+function tpPut(){const g=tpg;g.pl=1;hover=g.e;buzz(Math.abs(slide())<.012?[14,30,22]:10);try{down(false)}finally{tpg=null}}
+function stepTp(dt){const g=tpg;if(!g)return;if(!playing||held!==g.h||!ents.has(g.e)||!g.e.slot||press||burn||(g.t+=dt)>7)tpOff()}
+/* 고른 뒤에는 어디를 눌러도 올린다. 메뉴 단추는 제 일을 하고, 조이스틱을 누르면 그만두고 걷는다 */
+addEventListener('pointerdown',e=>{if(!tpg||!playing||e.target.closest?.('button:not(#bact),.dv,input'))return;const r=jyE.getBoundingClientRect();if(r.width&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2){tpOff();return}e.preventDefault();e.stopImmediatePropagation();tpDown(false)},true);
 optGo();
 /* ───────── 걷기 ─────────
    손님이 들어오고 나가는 걸음(c.st가 in, out)은 모두 wkStep이 움직인다(p6b의 stepCust가 부름). 길은 예전처럼 c.path의 점들이고, 여기서는 그 점들 사이를 사람처럼 걷게 한다.
@@ -27181,7 +27182,7 @@ function tick(dt){now+=dt;if(!Number.isFinite(pos.x+pos.y+pos.z))pos.set(0,1.62,
  for(const e of ents){if(!e.item&&e.kind!=='source')continue;if(press?.e===e){const s=e.s;e.jelly.scale.set(1+s*.3,1-s*.5,1+s*.3);continue}if(e.rice)sG(stepRice,e,dt);if(Math.abs(e.s)+Math.abs(e.v)>.002)spring(e,dt)}
  sG(stepAl,dt);sG(stepWu,dt);sG(stepDkb,dt);sG(stepLol,dt);sG(stepZo,dt);sG(mawNt,dt);sG(stepLk,dt);sG(stepKx,dt);sG(stepWp,dt);if(lol?.cam&&(wuOn()||samOn()))wpG.visible=false;if(held){cam.updateMatrixWorld();const e=hover,sl=slotSushi(e)&&addable(held)&&e.stage<4;if(held.torch&&(burn||canSear(e)))torchPose(burn?.e||e);else if(held===ivBr&&ivSu()){ivSu().root.getWorldPosition(tv);tv.x+=Math.sin(now*4)*.03;tv.y+=.16;tq.setFromEuler(te.set(Math.PI*.86,0,.35))}else if(held.knife&&cutOK(e)){brdAt(e,cutSlide(),CT+.16-Math.sin(cutDip*Math.PI)*.12,tv);tq.setFromEuler(te.set(0,(e.slot.ry||0)+(pos.z<e.root.position.z?-Math.PI/2:Math.PI/2),0))}
   else if(seaPose(e,tv,tq));
-  else if(sl){brdAt(e,slide(),CT+.043+Math.max(RH,e.half[1]*2)+.055+held.half[1]+tpY(),tv);tq.setFromAxisAngle(tY,e.slot.ry||0)}
+  else if(sl){brdAt(e,slide(),CT+.043+Math.max(RH,e.half[1]*2)+.055+held.half[1],tv);tq.setFromAxisAngle(tY,e.slot.ry||0)}
   else{tv.set(.17+Math.sin(now*1.3)*.008,-.15+Math.sin(now*2.2)*.014,-.6);if(cam.aspect<1)tv.x=.08;if(held.ext)tv.set(cam.aspect<1?.15:.28,-.33,-.62);if(held.frz)tv.set(cam.aspect<1?.12:.24,-.2+Math.sin(now*2.2)*.006,-.5);cam.localToWorld(tv);if(held.frz)tq.copy(cam.quaternion);else tq.setFromEuler(te.set(Math.sin(now*1.7)*.07,yaw+Math.sin(now*.9)*.18,Math.sin(now*1.4)*.07))}
   const k=1-Math.exp(-dt*(sl?26:15));pv0.copy(held.root.position);held.root.position.lerp(tv,k);held.root.quaternion.slerp(tq,k);
   /* 움직이면 부드럽게 기울고 출렁인다 */
